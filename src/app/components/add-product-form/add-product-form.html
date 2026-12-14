@@ -1,0 +1,29 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="add-form" novalidate>
+  <h2>Add Food Item</h2>
+
+  <label>
+    Name
+    <input type="text" formControlName="name" />
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <small class="error">Name is required (min 2 chars).</small>
+    }
+  </label>
+
+  <label>
+    Price (₹)
+    <input type="number" formControlName="price" min="1" />
+    @if (form.controls.price.touched && form.controls.price.invalid) {
+      <small class="error">Price must be at least 1.</small>
+    }
+  </label>
+
+  <label>
+    Image URL
+    <input type="url" formControlName="image" />
+    @if (form.controls.image.touched && form.controls.image.invalid) {
+      <small class="error">Must be a valid http(s) URL.</small>
+    }
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">Add</button>
+</form>

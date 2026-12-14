@@ -1,0 +1,18 @@
+<header class="topbar">
+  <h1>Food Menu</h1>
+  <div class="cart" aria-live="polite">
+    Cart: <strong>{{ cartCount() }}</strong> item(s) · ₹{{ cartTotal() }}
+  </div>
+</header>
+
+<app-add-product-form />
+
+@if (products().length === 0) {
+  <p class="loading">Loading…</p>
+} @else {
+  <section class="grid">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product" (buy)="onBuy($event)" />
+    }
+  </section>
+}
